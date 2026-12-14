@@ -1,0 +1,26 @@
+[project]
+name = "sentinel"
+version = "0.1.0"
+description = "Multi-tenant leak, typosquatting, certificate and DNS monitoring with alerts"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "pydantic-settings>=2.4",
+    "email-validator>=2.2",
+    "celery[redis]>=5.4",
+    "httpx>=0.27",
+    "dnspython>=2.6",
+    "dnstwist>=20240812",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["sentinel", "sentinel.checks", "sentinel.alerts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
